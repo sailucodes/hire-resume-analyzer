@@ -22,7 +22,7 @@ const pct=x=>(x*100).toFixed(1)+'%';
 
 async function loadEngine(){
   const data=await Promise.all(['fields.txt','aliases.txt','semantic.json'].map(async path=>{
-    const response=await fetch('./'+path);
+    const response=await fetch(new URL(path,import.meta.url));
     if(!response.ok)throw Error('Model unavailable. Reload the page and try again.');
     return path.endsWith('json')?response.json():response.text();
   }));

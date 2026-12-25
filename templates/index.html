@@ -1,3 +1,4 @@
+{% set assets = asset_base|default('./') -%}
 <!doctype html>
 <html lang="en">
 <head>
@@ -6,13 +7,13 @@
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="referrer" content="no-referrer">
   <title>H.I.R.E. 2.0 · Resume explorer</title>
-  <link rel="icon" href="./static/mark.svg">
-  <link rel="stylesheet" href="./static/app.css">
-  <script type="module" src="./online.js"></script>
+  <link rel="icon" href="{{ assets }}static/mark.svg">
+  <link rel="stylesheet" href="{{ assets }}static/app.css">
+  <script type="module" src="{{ assets }}online.js"></script>
 </head>
 <body data-mode="{{ mode }}">
 <header><nav>
-  <a class="brand" href="./"><img alt="" src="./static/mark.svg" width="33" height="33">H.I.R.E.<small>2.0</small></a>
+  <a class="brand" href="./"><img alt="" src="{{ assets }}static/mark.svg" width="33" height="33">H.I.R.E.<small>2.0</small></a>
   <a href="#method">How it works</a>
   <a href="https://github.com/sailucodes/hire-resume-analyzer">GitHub ↗</a>
 </nav></header>
@@ -62,7 +63,7 @@
   </section>
   <footer>H.I.R.E. 2.0 · Hybrid Intelligent Recruitment Engine
     <p>Includes adapted <a href="https://www.onetcenter.org/database.html">O*NET® 31.1</a> data from the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. O*NET® is a trademark of USDOL/ETA. H.I.R.E. adapted the data into vectors and career profiles. USDOL/ETA has not approved, endorsed or tested these changes.
-    {% if mode=='online' %}<a href="./pdfjs-LICENSE.txt">PDF.js license</a>{% endif %}</p>
+    {% if mode=='online' %}<a href="{{ assets }}pdfjs-LICENSE.txt">PDF.js license</a>{% endif %}</p>
   </footer>
 </main>
 </body>
