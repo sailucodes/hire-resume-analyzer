@@ -1,0 +1,12 @@
+__pycache__/
+.venv/
+.env*
+*.csv
+*.pdf
+*.zip
+*.pkl
+*.h5
+uploads/
+.DS_Store
+*.log
+.pytest_cache/

@@ -1,0 +1,36 @@
+{% extends "base.html" %}
+{% block body %}
+<section class="intro">
+  <div><div class="kicker">Resume analysis</div>
+  <h1>Where do your skills <em>fit?</em></h1>
+  <p>Explore 24 career fields and compare your resume with a job you have in mind.</p></div>
+  <button type="button" id="sample" class="secondary">Try a sample ↗</button>
+</section>
+{% if error %}<p class="alert" role="alert">{{ error }}</p>{% endif %}
+<form method="post" action="/analyze" enctype="multipart/form-data">
+  <div class="grid">
+    <section class="card">
+      <h2><small>01</small> Your resume</h2>
+      <label for="resume">Paste resume text</label>
+      <textarea name="resume" id="resume" maxlength="60000" placeholder="Include your work history, projects and skills…" data-example="{{ sample.resume }}"></textarea>
+      <div class="divider">or</div>
+      <label class="upload" for="pdf">Upload a PDF <span>5 MB max · 10 pages</span>
+      <input type="file" name="pdf" id="pdf" accept=".pdf,application/pdf"></label>
+    </section>
+    <section class="card">
+      <h2><small>02</small> Target role <span class="tag">Optional</span></h2>
+      <label for="job">Paste the job description</label>
+      <textarea name="job" id="job" maxlength="20000" placeholder="Copy the role’s responsibilities and required skills…" data-example="{{ sample.job }}"></textarea>
+      <div class="years">
+      {% for name, title in [('years','Your experience'), ('required','Role minimum')] %}
+        <label>{{ title }}<span class="number"><input type="number" min="0" max="80" step="any" placeholder="0" name="{{ name }}" data-example="{{ sample[name] }}">years</span></label>
+      {% endfor %}
+      </div>
+      <p class="note">Enter 0 if the role has no minimum experience.</p>
+    </section>
+  </div>
+  <div class="submit"><span>Files are processed locally and never saved by the app.</span>
+    <button type="submit">Analyze resume &nbsp; →</button>
+  </div>
+</form>
+{% endblock %}
