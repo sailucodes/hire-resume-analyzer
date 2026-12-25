@@ -76,8 +76,3 @@ Retraining is optional and replaces `network.npz` and `metrics.json`. Supply you
 - The local app processes files in memory and uses no external scripts or APIs. It accepts unlocked PDFs with selectable text up to 5 MB and 10 pages. Use pasted text for scans. Run locally with trusted files. The development server is intended for personal use.
 - Raw resumes, original model pickles and uploaded documents are excluded. The NumPy archive stores numeric parameters, job labels and manually selected terms. It loads with pickle disabled.
 
-## Project history
-
-This portfolio edition builds on the [original H.I.R.E. team project](https://github.com/SoumyadeepSaha2005/HIRE-Project) for Data Mining and Warehousing. Credit goes to the original team for the course prototype and the idea of combining resume classification with fuzzy logic.
-
-This edition reimplements the app, compares two classifiers, separates career prediction from job matching, replaces fixed dashboard values with evidence from the submitted text, and adds reproducible evaluation, automated tests and PDF export.
