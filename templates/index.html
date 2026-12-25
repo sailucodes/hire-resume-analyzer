@@ -1,41 +1,69 @@
-{% extends "base.html" %}
-{% block body %}
-{% if hosted %}<div id="inputs">
-<noscript>Enable JavaScript to run this analysis in your browser.</noscript>{% endif %}
-<section class="intro">
-  <div><div class="kicker">Resume analysis</div>
-  <h1>Where do your skills <em>fit?</em></h1>
-  <p>Explore 24 career fields and compare your resume with a job you have in mind.</p></div>
-  <button type="button" id="sample" class="secondary">Try a sample ↗</button>
-</section>
-{% if error %}<p class="alert" role="alert">{{ error }}</p>{% endif %}
-{% if hosted %}<form autocomplete="off" method="dialog">
-{% else %}<form method="post" action="/analyze" enctype="multipart/form-data">{% endif %}
-  <div class="grid">
-    <section class="card">
-      <h2><small>01</small> Your resume</h2>
-      <label for="resume">Paste resume text</label>
-      <textarea name="resume" id="resume" maxlength="60000" placeholder="Include your work history, projects and skills…" data-example="{{ sample.resume }}"></textarea>
-      <div class="divider">or</div>
-      <label class="upload" for="pdf">Upload a PDF <span>5 MB max · 10 pages</span>
-      <input type="file" name="pdf" id="pdf" accept=".pdf,application/pdf"></label>
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; form-action 'none'; object-src 'none'; base-uri 'none'; worker-src 'self'; connect-src 'self'">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="referrer" content="no-referrer">
+  <title>H.I.R.E. 2.0 · Resume explorer</title>
+  <link rel="icon" href="./static/mark.svg">
+  <link rel="stylesheet" href="./static/app.css">
+  <script type="module" src="./online.js"></script>
+</head>
+<body data-mode="{{ mode }}">
+<header><nav>
+  <a class="brand" href="./"><img alt="" src="./static/mark.svg" width="33" height="33">H.I.R.E.<small>2.0</small></a>
+  <a href="#method">How it works</a>
+  <a href="https://github.com/sailucodes/hire-resume-analyzer">GitHub ↗</a>
+</nav></header>
+<main>
+  <div id="inputs">
+    <section class="intro">
+      <div><p class="eyebrow">Career explorer</p>
+      <h1>Where do your skills <em>fit?</em></h1>
+      <p>Explore 62 career fields. Compare your experience with the work a role calls for.</p></div>
+      <button id="sample" class="secondary">Try a sample ↗</button>
     </section>
-    <section class="card">
-      <h2><small>02</small> Target role <span class="tag">Optional</span></h2>
-      <label for="job">Paste the job description</label>
-      <textarea name="job" id="job" maxlength="20000" placeholder="Copy the role’s responsibilities and required skills…" data-example="{{ sample.job }}"></textarea>
-      <div class="years">
-      {% for name, title in [('years','Your experience'), ('required','Role minimum')] %}
-        <label>{{ title }}<span class="number"><input type="number" min="0" max="80" step="any" placeholder="0" name="{{ name }}" data-example="{{ sample[name] }}">years</span></label>
+    <noscript>Enable JavaScript to run the analysis in your browser.</noscript>
+    <form autocomplete="off" method="dialog">
+      <div class="grid">
+      {% for id, label, placeholder, limit in [('resume','Your resume','Include your skills, projects and work history…',60000),('job','Job description','Paste the responsibilities and requirements, or leave blank to explore career fields…',20000)] %}
+        <section class="card input">
+          <h2><small>0{{ loop.index }}</small> {{ label }}{% if id=='job' %} <span class="badge">Optional</span>{% endif %}</h2>
+          <label class="drop" for="{{ id }}-pdf">
+            <svg width="27" height="27" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M4 15v4a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-4M12 16V3m-5 5 5-5 5 5"/></svg>
+            <span><strong>Choose a PDF</strong> or drop it here<small>Selectable text · 5 MB · 10 pages</small></span>
+            <input type="file" name="{{ id }}_pdf" id="{{ id }}-pdf" accept=".pdf,application/pdf" aria-label="{{ label }} PDF">
+          </label>
+          <button type="button" class="remove" hidden>Remove PDF</button>
+          <label class="textlabel" for="{{ id }}">Or paste {{ label|lower }} text</label>
+          <textarea id="{{ id }}" name="{{ id }}" maxlength="{{ limit }}" placeholder="{{ placeholder }}" spellcheck="false">{{ values.get(id, '') }}</textarea>
+          <label class="years">{{ 'Your experience' if id=='resume' else 'Minimum experience' }}
+            <span><input name="{{ 'years' if id=='resume' else 'required' }}" type="number" min="0" max="80" step="any" placeholder="—" value="{{ values.get('years' if id=='resume' else 'required','') }}"> years</span>
+          </label>
+        </section>
       {% endfor %}
       </div>
-      <p class="note">Enter 0 if the role has no minimum experience.</p>
-    </section>
+      <p class="help">Only enter years if the job has a minimum. Leave it blank or enter 0 to skip experience scoring.</p>
+      <p id="warning" role="alert" {% if not error %}hidden{% endif %}>{{ error }}</p>
+      <div class="submit"><span><i></i> {% if mode!='online' %}Local edition · Files stay on this computer{% else %}Private by design · Files stay in your browser{% endif %}</span>
+        <button id="submit" type="submit">Analyze resume &nbsp; →</button>
+      </div>
+    </form>
   </div>
-  {% if hosted %}<p id="warning" role="alert" class="alert" hidden></p>{% endif %}
-  <div class="submit"><span>{% if hosted %}Your resume and job description stay in this browser.{% else %}Files are processed locally and never saved by the app.{% endif %}</span>
-    <button type="submit">Analyze resume &nbsp; →</button>
-  </div>
-</form>
-{% if hosted %}</div><div id="report" hidden></div>{% endif %}
-{% endblock %}
+  <section id="report" hidden></section>
+  <section id="method">
+    <h2>How it works</h2>
+    <div class="guide">
+      <div><h3>Career evidence</h3><p>We look for field-specific skills and compare your language with occupational profiles. Tools grouped in one list count less than separate examples. Evidence levels are qualitative.</p></div>
+      <div><h3>Job comparison</h3><p>Required skills carry the most weight. Expand each match to check the source wording. Direct mentions, related evidence and learning receive different credit. Experience only counts for a positive minimum.</p></div>
+      <div><h3>Use your judgment</h3><p>This English-language tool can miss skills or misunderstand context. Scores describe text evidence and cannot predict hiring outcomes. Use them for self-review only.</p></div>
+    </div>
+  </section>
+  <footer>H.I.R.E. 2.0 · Hybrid Intelligent Recruitment Engine
+    <p>Includes adapted <a href="https://www.onetcenter.org/database.html">O*NET® 31.1</a> data from the U.S. Department of Labor, Employment and Training Administration (USDOL/ETA), under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>. O*NET® is a trademark of USDOL/ETA. H.I.R.E. adapted the data into vectors and career profiles. USDOL/ETA has not approved, endorsed or tested these changes.
+    {% if mode=='online' %}<a href="./pdfjs-LICENSE.txt">PDF.js license</a>{% endif %}</p>
+  </footer>
+</main>
+</body>
+</html>

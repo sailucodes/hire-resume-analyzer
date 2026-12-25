@@ -1,0 +1,24 @@
+ACCOUNTANT|Accounting|Accountant;Accounting;Ledger;Balance sheet;Receivables;Payable;GAAP;Taxation;Tax returns;Auditor;Bookkeeper;Bookkeeping;Reconciliation;Invoices
+ADVOCATE|Legal Services|Attorney;Advocate;Advocacy;Victim;Lawyer;Litigation;Client advocacy;Legal;Court;Counsel;Justice;Abuse;Law firm;Paralegal;Law school
+AGRICULTURE|Agriculture|Agriculture;Agricultural;Farm;Farmer;Farming;Agronomy;Crops;Livestock;Irrigation;Dairy;Harvest;Ranch;Soil;Cattle;Fertilizer;Farmers;Forestry
+APPAREL|Retail & Apparel|Apparel;Merchandise;Merchandising;Fashion;Retail;Garment;Clothing;Store;Textiles;Cashier;Fitting room
+ARTS|Arts & Performance|Art;Artist;Artists;Gallery;Exhibition;Museum;Arts;Theater;Theatre;Dance;Music;Painting;Stage;Performing;Sculpture;Orchestra
+AUTOMOBILE|Automotive Engineering|Automobile;Automotive;Dealership;Auto;Vehicle;Vehicles;Mechanic;Cars;Engine repair;Warranty;Car sales;Brakes;Transmission
+AVIATION|Aviation|Airlines;Aviation;Aircraft;Airline;Flight;Aircraft maintenance;Pilot;Avionics;FAA;Airport;Airfield
+BANKING|Banking|Bank;Banker;Banking;Mortgage;Teller;Branch;Loan;Lending;Deposits;Loans;Checking accounts;Withdrawals
+BPO|Customer Support|BPO;Customer service;Call center;Inbound;Outbound;Technical support;Contact center;Customer support;Customer complaints
+BUSINESS-DEVELOPMENT|Sales & Business Development|Business development;Client relationships;Sales;Sales manager;Market share;Lead generation;New business;Revenue growth;Sales team;Territory;Account executive;Salesforce
+CHEF|Hospitality & Culinary Arts|Cooking;Culinary;Chef;Kitchen;Menu;Menus;Food;Food preparation;Meals;Catering;Dining;Restaurant;Bakery;Cook
+CONSTRUCTION|Civil Engineering|Construction;Contractors;Concrete;Carpentry;Building codes;Demolition;Blueprints;Construction sites;Contractor;Masonry;Plumbing;Carpenter;Excavation;Structural analysis
+CONSULTANT|Management Consulting|Consultant;Consulting;Advisory;Business transformation;Business processes;ERP;Client engagement;SAP;Implementation consultant;Recommendations
+DESIGNER|Graphic Design|Designer;Graphic;Graphics;Illustrator;Photoshop;InDesign;Adobe;Typography;Logos;Branding;Layout
+DIGITAL-MEDIA|Digital Marketing|Digital media;Social media;Facebook;Instagram;SEO;Media campaigns;Digital marketing;Advertising;Content marketing;Campaigns;Social platforms;Marketing
+ENGINEERING|Mechanical Engineering|Mechanical;Mechanical engineering;Product design;Manufacturing;Mechanical engineer;Machinery;AutoCAD;CAD;Engineering drawings;SolidWorks;Mechanical systems
+FINANCE|Finance & Risk|Finance;Financial;Financial analyst;Budget;Budgets;Budgeting;Forecasting;Investments;Investment;Cash flow;Portfolio;Financial statements;Financial reporting;Assets;Financial planning
+FITNESS|Fitness & Sports|Fitness;Personal trainer;Personal training;Gym;Exercise;Athletes;Strength;Workouts;Nutrition;Wellness;Coaching;Physical training;Yoga
+HEALTHCARE|Healthcare & Nursing|Healthcare;Health care;Clinical;Hospital;Nursing;Treatment;Nurse;Patient;Patients;Medical;Physician;Medications;Pharmacy;Physicians;Patient care
+HR|Human Resources|HR;Human resources;Employee relations;Employment;Employees;Employee benefits;Onboarding;Recruitment;Recruiting;Personnel;Hiring;Staffing;Compensation;Payroll
+INFORMATION-TECHNOLOGY|IT Support|IT support;Network administration;Help desk;Information technology;Windows server;Technical support;Troubleshooting;Active Directory;Hardware;Systems administrator;Desktop;Servers
+PUBLIC-RELATIONS|Public Relations|Public relations;Communications;Media relations;PR;Journalists;Outreach;Press;Publicity;Newsletters;Fundraising;Public affairs;Media coverage
+SALES|Sales & Business Development|Sales;Territory;Quota;Quotas;Sales target;Sales associate;Sales team;Selling;Sold;Revenue;Account manager;Retail sales;Closing sales;Sales representative
+TEACHER|Education|Teacher;Teaching;Students;Lessons;School;Education;Classroom;Curriculum;Taught;Lesson plans;Learning activities;Elementary;Student instruction

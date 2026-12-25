@@ -1,0 +1,62 @@
+Data Analytics|Data analytics;Data analysis;Data analyst;Exploratory data analysis;Pandas;Data cleaning;Data visualization|SQL;Python;Excel;Tableau;Google Sheets;Power BI;NumPy;Dashboards;Matplotlib;Statistics
+Machine Learning & AI|Machine learning;Artificial intelligence;Deep learning;Scikit-learn;TensorFlow;PyTorch;Random forest;Logistic regression;Model evaluation;Neural networks;Computer vision;NLP|Python;Classification;NumPy;Pandas;Model training;Data science;Statistics
+Data Science|Data science;Data scientist;Predictive modeling;Statistical modeling;Hypothesis testing;A/B testing;Regression analysis|Python;R;Statistics;Pandas;NumPy;Machine learning;Feature engineering;SQL;Data visualization
+Business Intelligence|Business intelligence;Power BI;Tableau;Looker;DAX;Power Query;KPI dashboards|SQL;Excel;Dashboards;KPIs;Reporting;Data visualization
+Data Engineering|Data engineering;Data pipelines;ETL;Spark;Airflow;Kafka;dbt;Data warehouse;Databricks;Snowflake;Delta Lake;Hadoop|Python;SQL;AWS;Docker;Scala;Data modeling
+Cloud Computing|Cloud computing;AWS;Azure;Google Cloud;EC2;S3;Lambda;CloudWatch;Serverless;Terraform;IAM;DynamoDB|Docker;Linux;Kubernetes;API Gateway;Infrastructure;Networking
+Backend Engineering|Backend;FastAPI;Django;Flask;Spring Boot;Express.js;Node.js;REST API;GraphQL;Microservices|Python;Java;SQL;PostgreSQL;Docker;Redis;API Gateway
+Software Engineering|Software engineering;Software development;Software engineer;Data structures;Algorithms;Object oriented programming;Unit testing;C++;Java|Python;Git;TypeScript;JavaScript;Programming;Computer science;C#;Backend
+Frontend Engineering|Frontend;React;Vue;Angular;Next.js;Tailwind CSS;Svelte|CSS;HTML;JavaScript;TypeScript;Web accessibility;Figma
+Full Stack Development|Full stack;MERN;MEAN stack;Web development|React;Node.js;REST API;MongoDB;JavaScript;HTML;CSS;PostgreSQL
+Mobile Development|Android;Kotlin;Swift;Flutter;React Native;iOS;Mobile development|Dart;Java;Firebase;Xcode
+DevOps & Reliability|DevOps;Site reliability;CI/CD;Jenkins;Kubernetes;Ansible;GitHub Actions;Prometheus|Linux;Docker;Terraform;AWS;Grafana;Bash
+Cybersecurity|Cybersecurity;Information security;Incident response;SIEM;Threat detection;Network security|Linux;Networking;Security;Splunk;Risk management;Compliance
+IT Support|IT support;Technical support;Help desk;Troubleshooting;System administration;Active Directory|Windows;Linux;Hardware;Networking;Customer service;Servers
+Network Engineering|Network engineering;Routing;Switching;Cisco;TCP/IP;Network administration|Networking;Linux;Firewalls;DNS;Troubleshooting
+Database Administration|Database administration;Database tuning;Database replication;Query optimization;Oracle Database|SQL;PostgreSQL;MySQL;MongoDB;Backups;Redis
+Software Testing|Quality assurance;Software testing;Selenium;Playwright;Cypress;Test automation;Regression testing|Unit testing;Python;Java;Jira;Agile
+AI Applications|Generative AI;LLMs;Retrieval augmented generation;LangChain;Prompt engineering;Transformers;Embeddings|Python;NLP;PyTorch;FastAPI;Machine learning
+Embedded Systems & IoT|IoT;Embedded systems;ESP32;Arduino;Microcontrollers;Firmware;Raspberry Pi;Sensor modules|C++;Python;Electronics;Sensors;MQTT
+Robotics|Robotics;Robot operating system;Mechatronics;SLAM;Robot control|Computer vision;C++;Python;Sensors;Automation
+Game Development|Game development;Game design;Unity;Unreal Engine;Godot|C#;C++;Blender;Animation
+Geospatial Analytics|GIS;Geospatial analysis;Remote sensing;Satellite imagery;ArcGIS;QGIS;Spatial analysis|Python;Data analysis;Mapping;Data visualization
+Product Management|Product management;Product roadmap;Product strategy;Product discovery;Product manager|A/B testing;KPIs;Agile;User research;Jira
+Project & Program Management|Project management;Project coordination;Program management;Project planning;Scrum;Project delivery|Stakeholder management;Jira;Agile;Budgeting;Documentation
+Business Analysis|Business analysis;Business analyst;Requirements gathering;Process mapping;Business requirements|Excel;SQL;Stakeholder management;Reporting;Documentation
+Startup & Innovation Operations|Startup scouting;Startup evaluation;Entrepreneurship;Startup incubation;Accelerators;Mentor coordination|Research;Partnerships;Outreach;Project coordination;Event planning
+Operations Management|Operations management;Process improvement;Resource planning;Operational efficiency;Workflow management|Reporting;Excel;Administration;Scheduling;KPIs
+Management Consulting|Management consulting;Consulting;Strategy consulting;Market sizing;Business strategy|Research;Financial modeling;Presentations;Business analysis
+Research & Development|Research and development;Experimental design;Literature review;Academic research;Research methodology;Scientific research|Research;Statistics;Data analysis;Technical writing
+Finance & Risk|Financial analysis;Financial modeling;Credit risk;Quantitative research;Portfolio management;Investment analysis|Excel;Statistics;Forecasting;Risk management;Finance
+Banking|Banking;Lending;Mortgage;Loan processing;Credit underwriting;Bank teller|Customer service;Credit risk;Finance;Compliance
+Accounting|Accounting;Bookkeeping;Auditing;Taxation;QuickBooks;Accounts payable;Reconciliation|Excel;Payroll;Financial statements
+Insurance|Insurance;Claims processing;Actuarial science;Underwriting|Risk management;Statistics;Customer service
+Digital Marketing|Digital marketing;SEO;Social media;Paid advertising;Google Ads;Content marketing|Marketing;Copywriting;Google Analytics;Campaigns
+Sales & Business Development|Sales;Business development;Lead generation;Account management;B2B sales;Salesforce|CRM;Negotiation;Outreach;Partnerships
+Customer Support|Customer service;Customer support;Call center;BPO;Zendesk;Ticket resolution|Communication;CRM;Technical support
+Human Resources|Human resources;Recruiting;Talent acquisition;Employee relations;HR management;Payroll|Interviews;Onboarding;Training;Administration
+UX & Product Design|UX design;UI design;User research;Wireframing;Figma;Usability testing|Prototyping;Design systems;Illustrator
+Graphic Design|Graphic design;Photoshop;Illustrator;InDesign;Brand identity;Typography|Figma;Branding;Photography
+Media & Journalism|Journalism;News writing;Editorial;Video production;Video editing;Broadcasting|Research;Copywriting;Social media;Photography
+Public Relations|Public relations;Press releases;Media relations;Corporate communications;Public affairs|Communication;Event planning;Outreach;Stakeholder management
+Event Management|Event management;Event planning;Event coordination;Conference planning;Event outreach|Scheduling;Partnerships;Communication;Budgeting
+Education|Teaching;Classroom management;Curriculum development;Lesson planning;Tutoring;Teacher|Mentoring;Training;Presentations
+Healthcare & Nursing|Patient care;Nursing;Clinical care;Medical records;Healthcare;Registered nurse|CPR;Documentation;Hospital
+Pharmacy|Pharmacy;Pharmacology;Medication dispensing;Pharmacist;Pharmaceuticals|Patient care;Clinical research
+Biotechnology|Biotechnology;Molecular biology;Bioinformatics;Genomics;Biochemistry|Research;Statistics;Laboratory
+Legal Services|Legal research;Litigation;Attorney;Legal drafting;Contract law;Advocacy|Compliance;Negotiation;Documentation
+Agriculture|Agriculture;Agricultural science;Farming;Agronomy;Crop management;Irrigation;Livestock;Soil science;Crop production|Harvest;Farm equipment;Soil;Fertilizer;Crops
+Environmental Science|Environmental science;Climate science;Sustainability;Environmental monitoring;Conservation|GIS;Research;Water quality
+Civil Engineering|Civil engineering;Structural engineering;Structural analysis;Construction;Structural health monitoring;Concrete|AutoCAD;Project planning;Sensors
+Mechanical Engineering|Mechanical engineering;Thermodynamics;Machine design;SolidWorks;Mechanical design|AutoCAD;CAD;Manufacturing;Maintenance
+Electrical Engineering|Electrical engineering;Power systems;Circuit design;Electrical systems;PCB design|Electronics;MATLAB;Automation
+Manufacturing|Manufacturing;Production planning;Lean manufacturing;Six Sigma;Quality control|Process improvement;Maintenance;Automation
+Automotive Engineering|Automotive;Automobile;Vehicle diagnostics;Engine repair;Vehicle design|Mechanical design;Maintenance;CAD
+Architecture|Architectural design;Urban planning;Revit;Building design;Interior design|AutoCAD;CAD;SketchUp
+Aviation|Aviation;Aircraft;Pilot;Flight operations;Air traffic control|Maintenance;Safety;Airport
+Supply Chain & Logistics|Supply chain;Logistics;Procurement;Warehouse management;Inventory management|Forecasting;Excel;Operations management
+Hospitality & Culinary Arts|Chef;Cooking;Food preparation;Hospitality;Menu planning;Restaurant management;Culinary arts|Food safety;Catering;Inventory management
+Retail & Apparel|Retail;Merchandising;Fashion design;Apparel;Textiles|Sales;Inventory management;Customer service
+Fitness & Sports|Fitness;Personal training;Sports coaching;Exercise physiology;Strength training|Nutrition;Coaching;CPR
+Arts & Performance|Performing arts;Theatre;Fine arts;Music production;Dance;Painting|Photography;Animation;Art
+Public Administration|Public administration;Public policy;Government relations;Policy analysis;Community development|Research;Outreach;Documentation;Administration

@@ -47,7 +47,9 @@ class AnalysisTests(unittest.TestCase):
         self.assertEqual(response.status_code, 200)
         self.assertIn(b"Terraform", response.data)
         self.assertIn(b"Kubernetes", response.data)
-        self.assertNotIn(SAMPLE["resume"].encode(), response.data)
+        self.assertIn(b'data-mode="submitted"', response.data)
+        self.assertIn(SAMPLE["resume"].encode(), response.data)
+        self.assertIn(b'src="./online.js"', response.data)
         self.assertEqual(response.headers["Cache-Control"], "no-store")
 
     def test_invalid_form(self):
@@ -70,8 +72,30 @@ class AnalysisTests(unittest.TestCase):
     def test_resume_only(self):
         response = self.client.post("/analyze", data={"resume": SAMPLE["resume"]})
         self.assertEqual(response.status_code, 200)
-        self.assertIn(b"Resume skills", response.data)
-        self.assertNotIn(b"Overlap score", response.data)
+        self.assertIn(b'data-mode="submitted"', response.data)
+        self.assertIn(SAMPLE["resume"].encode(), response.data)
+        self.assertRegex(response.data, b'<textarea id="job"[^>]*></textarea>')
+
+    def test_escaped_handoff(self):
+        text = 'Python developer with cloud experience </textarea><script>alert(1)</script>'
+        response = self.client.post("/analyze", data={"resume": text, "job": text})
+        self.assertEqual(response.status_code, 200)
+        self.assertNotIn(b"<script>alert", response.data)
+        self.assertEqual(response.data.count(b"&lt;script&gt;alert"), 2)
+
+    def test_extract(self):
+        self.assertEqual(self.client.post("/extract").status_code, 400)
+        result = self.client.post("/extract", data={"pdf": (io.BytesIO(b"invalid"), "bad.pdf")})
+        self.assertEqual(result.status_code, 400)
+        self.assertIn("error", result.get_json())
+        self.assertEqual(result.headers["Cache-Control"], "no-store")
+
+    def test_local_assets(self):
+        for file in ["online.js", "analysis.js", "semantic.json", "aliases.txt", "fields.txt"]:
+            with self.client.get("/" + file) as response:
+                self.assertEqual(response.status_code, 200)
+        self.assertEqual(self.client.get("/app.py").status_code, 404)
+        self.assertEqual(self.client.get("/analysis.test.js").status_code, 404)
 
 
 if __name__ == "__main__":

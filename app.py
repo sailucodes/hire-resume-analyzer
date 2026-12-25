@@ -1,5 +1,5 @@
 """H.I.R.E. local web application."""
-import json
+from pathlib import Path
 import math
 import re
 import sys
@@ -8,11 +8,11 @@ from io import BytesIO
 if sys.version_info < (3, 12):
     raise RuntimeError("H.I.R.E. requires Python 3.12 or later for scikit-learn 1.10.0.")
 
-from flask import Flask, Request, render_template, request
+from flask import Flask, Request, render_template, request, send_from_directory, abort
 from pypdf import PdfReader
 from werkzeug.exceptions import HTTPException, RequestEntityTooLarge
 
-from engine import ROOT, compare, predict, skills
+ROOT = Path(__file__).resolve().parent
 
 
 class MemoryRequest(Request):
@@ -24,8 +24,8 @@ class MemoryRequest(Request):
 
 app = Flask(__name__)
 app.request_class = MemoryRequest
-app.config.update(MAX_CONTENT_LENGTH=6 * 1024 * 1024)
-metrics = json.loads((ROOT / "metrics.json").read_text())
+app.config.update(MAX_CONTENT_LENGTH=11 * 1024 * 1024)
+
 SAMPLE = {
     "resume": "IT support analyst with two years of experience managing Windows servers, Linux systems and cloud infrastructure. I built Python scripts for network troubleshooting and SQL reporting, administered user accounts and provided technical support for hardware and software. Experience with AWS, Git and Docker.",
     "job": "Cloud support analyst. Maintain Linux servers on AWS and automate reporting with Python and SQL. Use Docker, Kubernetes and Terraform for deployments. Provide technical support and document incidents.",
@@ -45,13 +45,34 @@ def headers(response):
 
 @app.get("/")
 def home():
-    return render_template("index.html", metrics=metrics, sample=SAMPLE)
+    return render_template("index.html", mode="local", values={}, error="")
 
 
 @app.errorhandler(RequestEntityTooLarge)
 def too_large(_):
-    return render_template("index.html", metrics=metrics, sample=SAMPLE,
-                           error="Please choose a PDF under 5 MB."), 413
+    if request.path == "/extract":
+        return {"error": "Choose a PDF of up to 5 MB."}, 413
+    return render_template("index.html", mode="local", values={},
+                           error="Choose a PDF of up to 5 MB."), 413
+
+
+@app.get("/<name>")
+def browser_asset(name):
+    if name not in {"online.js", "analysis.js", "semantic.json", "aliases.txt", "fields.txt"}:
+        abort(404)
+    return send_from_directory(ROOT / "web", name)
+
+
+@app.post("/extract")
+def extract():
+    """Only used on localhost. The hosted edition uses PDF.js."""
+    upload = request.files.get("pdf")
+    if not upload:
+        return {"error": "Choose a PDF file."}, 400
+    try:
+        return {"text": read_pdf(upload)}
+    except ValueError as exc:
+        return {"error": str(exc)}, 400
 
 
 def read_pdf(upload):
@@ -77,7 +98,12 @@ def analyze():
     try:
         form = request.form
         text, job = form.get("resume", "").strip(), form.get("job", "").strip()
-        upload = request.files.get("pdf")
+        upload = request.files.get("pdf") or request.files.get("resume_pdf")
+        posting = request.files.get("job_pdf")
+        if posting and job:
+            raise ValueError("Choose one job description input.")
+        if posting:
+            job = read_pdf(posting)
 
         if upload and text:
             raise ValueError("Choose one resume input. Clear the text or remove the PDF.")
@@ -91,27 +117,25 @@ def analyze():
         if job and (len(job) > 20000 or not re.search("[a-zA-Z]", job)):
             raise ValueError("Use a job description with words and up to 20,000 characters.")
 
-        match = None
+        values = {"resume": text, "job": job}
         if job:
-            try:
-                years = float(form.get("years", ""))
-                required = float(form.get("required", ""))
-            except (ValueError, TypeError):
-                raise ValueError("Enter both experience values or leave the job description blank.") from None
-
-            if not (math.isfinite(years) and 0 <= years <= 80):
-                raise ValueError("Years of experience must be between 0 and 80.")
-            if not (math.isfinite(required) and 0 <= required <= 80):
-                raise ValueError("Required experience must be between 0 and 80.")
-
+            for field in ("years", "required"):
+                raw = form.get(field, "").strip()
+                if raw:
+                    try:
+                        number = float(raw)
+                    except ValueError:
+                        raise ValueError("Enter years as a number.") from None
+                    if not math.isfinite(number) or not 0 <= number <= 80:
+                        raise ValueError("Experience must be between 0 and 80 years.")
+                    values[field] = number
+            if values.get("required", 0) > 0 and "years" not in values:
+                raise ValueError("Enter your years of experience for this minimum.")
     except ValueError as exc:
-        return render_template("index.html", error=str(exc), metrics=metrics, sample=SAMPLE), 400
+        return render_template("index.html", error=str(exc), mode="local", values={}), 400
 
-    if job:
-        match = compare(text, job, years, required)
-    primary, neural, evidence = predict(text)
-    return render_template("report.html", primary=primary, neural=neural, evidence=evidence,
-                           match=match, skills=sorted(skills(text)), metrics=metrics)
+    # The browser runs exactly the same scoring module as GitHub Pages.
+    return render_template("index.html", mode="submitted", values=values, error="")
 
 
 @app.errorhandler(Exception)
@@ -120,7 +144,9 @@ def unexpected_error(exc):
         return exc
     # Avoid returning or logging input text that could appear in an exception.
     app.logger.error("Unexpected application error (%s)", type(exc).__name__)
-    return render_template("index.html", metrics=metrics, sample=SAMPLE,
+    if request.path == "/extract":
+        return {"error": "PDF extraction failed. Paste your text instead."}, 500
+    return render_template("index.html", mode="local", values={},
                            error="Analysis failed. Please try again or use a different resume."), 500
 
 

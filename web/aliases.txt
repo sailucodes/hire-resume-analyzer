@@ -1,0 +1,139 @@
+Machine learning|ML;machine-learning;ML models;supervised learning;unsupervised learning
+Artificial intelligence|AI;AI technologies;AI enabled;AI applications
+Scikit-learn|sklearn;scikit learn
+Random forest|random forests;random forest classifiers
+Data visualization|data visualisation;visualizing data;visualising data;visualized data
+Exploratory data analysis|EDA
+Data analysis|analyzing data;analysing data;analyzed data;analysed data;data analyses
+Data cleaning|data cleansing;cleaned datasets;cleaned data
+Power BI|PowerBI;Microsoft Power BI
+Excel|MS Excel;Microsoft Excel;advanced excel
+Google Sheets|Google spreadsheets;Google sheet;g sheets
+Dashboards|dashboard;dashboards;data dashboards;dashboarding
+KPIs|KPI;key performance indicators;key performance indicator
+KPI dashboards|KPI dashboard
+Data tracking|track data;tracking data;tracked data;data trackers;record keeping;tracking applications;track applications
+Reporting|report writing;weekly reports;daily reports;financial reporting;prepared reports;prepared weekly reports;management reports
+Communication|interpersonal skills;communicating;communicated;communications;written communication;verbal communication;stakeholder communication
+Collaboration|teamwork;collaborated;working together;cross functional collaboration;collaborating
+Stakeholder management|stakeholder engagement;liaised with stakeholders;managed stakeholders
+Project coordination|coordinated projects;coordinating projects;project coordinator;coordinated delivery
+Organisation|organizational skills;organisational skills;organization skills;organizing;organising;organise;organize;organised;organized
+Database management|managing databases;manage databases;managed databases;maintained databases;founder databases;maintain a database
+Event outreach|event promotion;event marketing;promoted events
+Outreach|reach out;reached out;outreach campaigns;community engagement
+Event planning|event organisation;event organization;organised events;organized events;planned events;planning events
+Partnerships|partnership;partner relations;partner development;partnership development
+Startup scouting|scout startups;scout and scope;scouting startups;startup sourcing;startup research
+Startup evaluation|assess startups;startup screening;evaluate startups;startup assessment;startup due diligence
+Mentor coordination|coordinate mentors;onboard mentors;mentor onboarding;recruit mentors;coordinate experts;mentor management;bring in mentors
+Documentation|document management;documents;documented;technical documentation;project documentation
+Research|researched;researching;basic research;online research;research oriented;research skills;research methods
+Administration|administrative support;administrative tasks;day to day administration
+Computer science|CSE;computer science and engineering
+Programming|coding;software programming
+Presentations|presentation skills;public speaking;presented;presenting
+Writing|written skills;written reports
+Leadership|team leadership;led a team;led teams;managed a team
+Collaboration|team player;worked in a team
+Problem solving|problem-solving;solving problems
+Time management|meeting deadlines;met deadlines;managing deadlines
+Business|business administration;business background
+Data entry|entering data
+Jupyter|jupyter notebook;jupyterlab
+Google Colab|Colaboratory
+GitHub
+Matplotlib
+Seaborn
+Keras
+Computer vision|image recognition;object detection
+Model training|trained models;trained a model;trained machine learning models
+Classification|classifier;classifiers;classification models
+NLP|natural language processing
+LLMs|large language models;large language model;LLM
+Generative AI|gen ai;genai
+Retrieval augmented generation|RAG
+Spark|PySpark;Apache Spark
+Hadoop|Apache Hadoop
+Kafka|Apache Kafka
+Airflow|Apache Airflow
+Google Cloud|GCP;Google Cloud Platform
+AWS|Amazon Web Services
+Azure|Microsoft Azure
+S3|Amazon S3
+Lambda|AWS Lambda
+Kubernetes|k8s
+PostgreSQL|Postgres
+REST API|REST;RESTful APIs;REST APIs;RESTful services;RESTful API
+Node.js|nodejs;node js
+Vue|Vue.js;vuejs
+React|React.js;ReactJS
+JavaScript|JS;ECMAScript
+Frontend|front end;front-end
+Backend|back end;back-end
+Full stack|full-stack
+CI/CD|continuous integration;continuous deployment
+IoT|internet of things
+GIS|geographic information systems;geographic information system;geospatial
+SQL|structured query language
+Data pipelines|data pipeline
+Data warehouse|data warehousing
+ETL|extract transform load
+Databricks|Azure databricks
+Time series|time series analysis
+Statistics|statistical analysis
+Agile|agile methodology
+Recruiting|recruitment;recruiter;recruited
+Human resources|HR
+CRM|customer relationship management
+SEO|search engine optimization
+Healthcare|health care
+Agriculture|agricultural
+Farming|farmer;farm management
+Teaching|taught;instructor
+Mentoring|mentored;mentorship
+Program management|programme management
+HR management|human resource management
+Bookkeeping|book keeping
+Auditing|audit
+MS Office|Microsoft Office
+Word|Microsoft Word
+PowerPoint|MS PowerPoint;Microsoft PowerPoint
+Excel formulas|VLOOKUP;XLOOKUP;pivot tables
+Rust
+Ruby
+Scala
+Go|Golang
+.NET
+TypeScript
+Linux
+C programming|C language
+CSS|CSS3;cascading style sheets
+HTML|HTML5
+Redis
+MongoDB
+Django
+Python|Python3;Python 3
+Tableau
+Spring Boot|Springboot
+TensorFlow|Tensorflow
+Deep learning|deep neural networks
+PyTorch
+AI ethics
+Data privacy
+Quality assurance|QA;Quality testing
+HR analytics|people analytics
+Product design
+Construction|construction management
+Engineering
+Accounting|accountant
+Financial analysis|financial analyst
+Logistics|logistic operations
+Negotiation|negotiated
+Supply chain|supply chain management
+Hospitality|hotel management
+Figma
+Troubleshooting|troubleshoot;troubleshot
+Software testing|test cases
+UX design|user experience design
+UI design|user interface design
