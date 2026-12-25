@@ -1,16 +1,20 @@
 # H.I.R.E. · Resume explorer
 
-**Hybrid Intelligent Recruitment Engine** is a local Flask app for exploring career fields and comparing your resume with a job description. Paste text or upload a text-based PDF. The app shows its evidence so you can check each result yourself.
+**[Open H.I.R.E. in your browser →](https://sailucodes.github.io/hire-resume-analyzer/)**
+
+Explore 24 career fields and compare your resume with a job description. Choose **Try a sample**, paste text, or select a text-based PDF. No installation or account is required.
+
+The online edition of **Hybrid Intelligent Recruitment Engine** runs both classifiers and the job comparison on your device. GitHub Pages serves the app files. The app reads PDFs with PDF.js and keeps resume text and job descriptions inside your browser.
 
 ![Sample analysis showing career fields, matched skills and missing terms](preview.png)
 
 In the example above, the resume mentions seven of nine recognized skills. The job description also mentions Kubernetes and Terraform. Two years of experience against a three-year minimum bring the overlap score to **74.8 out of 100**. Expand the calculation to see every contributing rule.
 
-## Run locally
+## Run the optional Python edition locally
 
 **Windows quick start** — Install Python 3.14, extract the ZIP or clone the repository, then double-click **Start HIRE.cmd** inside the project folder. The first launch installs dependencies in a local virtual environment and needs internet access. The launcher opens your browser once the server is ready. Keep the server window open during use. Press Ctrl+C to stop it.
 
-The address `127.0.0.1:5050` points to your own computer. If your browser reports “connection refused,” start the launcher again. GitHub hosts the source code. The local app runs only while its Python server is active.
+The address `127.0.0.1:5050` points to your own computer. If your browser reports “connection refused,” start the launcher again or use the [online edition](https://sailucodes.github.io/hire-resume-analyzer/).
 
 ### Manual setup
 
@@ -68,6 +72,19 @@ python train.py /path/to/Resume.csv
 ```
 
 Retraining is optional and replaces `network.npz` and `metrics.json`. Supply your own authorized copy of the coursework CSV with `Resume_str` and `Category` columns, or a ZIP containing one such CSV named `Resume.csv`. To reproduce the published metrics use the original 24-category coursework data. Numerical results can vary across environments.
+
+## Build the browser edition
+
+The [Pages workflow](.github/workflows/pages.yml) tests and publishes the browser edition on pushes to main. To preview it locally with Python dependencies installed and Node.js 24 available, run these commands from the project folder.
+
+```sh
+npm ci --ignore-scripts --omit=optional
+python build_site.py
+node --test web/analysis.test.js
+python -m http.server 8080 --bind 127.0.0.1 --directory _site
+```
+
+Open [the local preview](http://127.0.0.1:8080/). The build exports the model parameters, skill patterns, sample form and browser assets to `_site`. It includes the PDF.js license. The Pages deployment contains no training data or Python service.
 
 ## Scope and privacy
 

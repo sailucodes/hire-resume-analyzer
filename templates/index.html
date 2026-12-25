@@ -1,5 +1,7 @@
 {% extends "base.html" %}
 {% block body %}
+{% if hosted %}<div id="inputs">
+<noscript>Enable JavaScript to run this analysis in your browser.</noscript>{% endif %}
 <section class="intro">
   <div><div class="kicker">Resume analysis</div>
   <h1>Where do your skills <em>fit?</em></h1>
@@ -7,7 +9,8 @@
   <button type="button" id="sample" class="secondary">Try a sample ↗</button>
 </section>
 {% if error %}<p class="alert" role="alert">{{ error }}</p>{% endif %}
-<form method="post" action="/analyze" enctype="multipart/form-data">
+{% if hosted %}<form autocomplete="off" method="dialog">
+{% else %}<form method="post" action="/analyze" enctype="multipart/form-data">{% endif %}
   <div class="grid">
     <section class="card">
       <h2><small>01</small> Your resume</h2>
@@ -29,8 +32,10 @@
       <p class="note">Enter 0 if the role has no minimum experience.</p>
     </section>
   </div>
-  <div class="submit"><span>Files are processed locally and never saved by the app.</span>
+  {% if hosted %}<p id="warning" role="alert" class="alert" hidden></p>{% endif %}
+  <div class="submit"><span>{% if hosted %}Your resume and job description stay in this browser.{% else %}Files are processed locally and never saved by the app.{% endif %}</span>
     <button type="submit">Analyze resume &nbsp; →</button>
   </div>
 </form>
+{% if hosted %}</div><div id="report" hidden></div>{% endif %}
 {% endblock %}
