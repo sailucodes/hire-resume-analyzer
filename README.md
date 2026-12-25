@@ -8,6 +8,12 @@ In the example above, the resume mentions seven of nine recognized skills. The j
 
 ## Run locally
 
+**Windows quick start** — Install Python 3.14, extract the ZIP or clone the repository, then double-click **Start HIRE.cmd** inside the project folder. The first launch installs dependencies in a local virtual environment and needs internet access. The launcher opens your browser once the server is ready. Keep the server window open during use. Press Ctrl+C to stop it.
+
+The address `127.0.0.1:5050` points to your own computer. If your browser reports “connection refused,” start the launcher again. GitHub hosts the source code. The local app runs only while its Python server is active.
+
+### Manual setup
+
 Use Python 3.14 in a virtual environment. The trained model is included. No dataset, API key or external AI service is needed to run the sample.
 
 ```sh
