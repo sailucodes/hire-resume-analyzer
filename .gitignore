@@ -1,4 +1,5 @@
 __pycache__/
+*.py[cod]
 .venv/
 .env*
 *.csv
@@ -12,3 +13,15 @@ uploads/
 .pytest_cache/
 node_modules/
 _site/
+build/
+dist/
+
+# Keep the published model and metrics tracked. Ignore new local copies.
+network.npz
+metrics.json
+
+.vscode/
+.idea/
+*.swp
+*.swo
+*~

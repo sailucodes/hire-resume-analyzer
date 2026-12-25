@@ -1,13 +1,19 @@
 """H.I.R.E. local web application."""
 import json
+import math
 import re
+import sys
 from io import BytesIO
+
+if sys.version_info < (3, 12):
+    raise RuntimeError("H.I.R.E. requires Python 3.12 or later for scikit-learn 1.10.0.")
 
 from flask import Flask, Request, render_template, request
 from pypdf import PdfReader
-from werkzeug.exceptions import RequestEntityTooLarge
+from werkzeug.exceptions import HTTPException, RequestEntityTooLarge
 
 from engine import ROOT, compare, predict, skills
+
 
 class MemoryRequest(Request):
     """Keep uploaded files in RAM under the per-request size limit."""
@@ -72,27 +78,50 @@ def analyze():
         form = request.form
         text, job = form.get("resume", "").strip(), form.get("job", "").strip()
         upload = request.files.get("pdf")
+
         if upload and text:
             raise ValueError("Choose one resume input. Clear the text or remove the PDF.")
+
         if upload:
             text = read_pdf(upload)
+
         if len(re.findall(r"[a-zA-Z]+", text)) < 5 or len(text) > 60000:
             raise ValueError("Use a resume with at least five words and at most 60,000 characters.")
+
         if job and (len(job) > 20000 or not re.search("[a-zA-Z]", job)):
             raise ValueError("Use a job description with words and up to 20,000 characters.")
+
         match = None
         if job:
             try:
                 years = float(form.get("years", ""))
                 required = float(form.get("required", ""))
-            except ValueError:
+            except (ValueError, TypeError):
                 raise ValueError("Enter both experience values or leave the job description blank.") from None
-            match = compare(text, job, years, required)
-        primary, neural, evidence = predict(text)
-        return render_template("report.html", primary=primary, neural=neural, evidence=evidence,
-                               match=match, skills=sorted(skills(text)), metrics=metrics)
+
+            if not (math.isfinite(years) and 0 <= years <= 80):
+                raise ValueError("Years of experience must be between 0 and 80.")
+            if not (math.isfinite(required) and 0 <= required <= 80):
+                raise ValueError("Required experience must be between 0 and 80.")
+
     except ValueError as exc:
         return render_template("index.html", error=str(exc), metrics=metrics, sample=SAMPLE), 400
+
+    if job:
+        match = compare(text, job, years, required)
+    primary, neural, evidence = predict(text)
+    return render_template("report.html", primary=primary, neural=neural, evidence=evidence,
+                           match=match, skills=sorted(skills(text)), metrics=metrics)
+
+
+@app.errorhandler(Exception)
+def unexpected_error(exc):
+    if isinstance(exc, HTTPException):
+        return exc
+    # Avoid returning or logging input text that could appear in an exception.
+    app.logger.error("Unexpected application error (%s)", type(exc).__name__)
+    return render_template("index.html", metrics=metrics, sample=SAMPLE,
+                           error="Analysis failed. Please try again or use a different resume."), 500
 
 
 if __name__ == "__main__":
